@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Résultats de la recherche{% endblock %}
+
+{% block body %}
+    <h1>Résultats de la recherche</h1>
+
+    <!-- Formulaire de recherche -->
+    <form action="{{ path('rendezvous.search') }}" method="get" class="mb-3">
+        <input type="text" name="q" value="{{ searchTerm }}" placeholder="Rechercher un rendezvous" class="form-control" required>
+        <button type="submit" class="btn btn-primary mt-2">Rechercher</button>
+    </form>
+
+    {% if rendezvouss is empty %}
+        <p>Aucun rendezvous trouvé pour la recherche "{{ searchTerm }}".</p>
+    {% else %}
+        <table class="table">
+            <thead>
+            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>dateRendezvous</th>
+                                <th>motif</th>
+                                <th>statut</th>
+                                <th>NomMedecin</th>
+                                <th>NumeroPatient</th>
+                                
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rendezvous in rendezvouss %}
+                                <tr>
+                                    <td>{{ rendezvous.id }}</td>
+                                    <td>{{ rendezvous.dateRendezvous? rendezvous.dateRendezvous |date('Y-m-d H:i:s') : 'N/A' }}</td>
+                                    <td>{{ rendezvous.motif }}</td>
+                                    <td>{{ rendezvous.statut}}</td>
+                                    <td>{{rendezvous .medecin}}</td>
+                                    <td>{{ rendezvous.patient }}</td>
+                                   
+                                    
+                                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

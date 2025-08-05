@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Disponibilte {% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4>Ajouter une disponibilite</h4>
+                    <a href="{{ path('disponibilite.read') }}" class="btn btn-success">Liste des disponibilite</a>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    <div class="mb-3">
+                        {{ form_row(form.joursdisponible, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                
+                    <div class="mb-3">
+                        {{ form_row(form.heureDebut, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_row(form.heureFin, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    
+                  
+                    
+                    <div class="mb-3">
+                        {{ form_row(form.medecin, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                   
+                    <div class="mb-3">
+                        {{ form_row(form.enregistrer, {'label': 'Moodifier', 'attr': {'class': 'btn btn-primary'}}) }}
+
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau des Liens{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .link-table-wrapper {
+            margin: 1em auto;
+            max-width: 800px;
+            width: 95%;
+            font: 18px/1.5 sans-serif;
+            text-align: center;
+        }
+
+        .link-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .link-card {
+            background-color: #3498db;
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+            width: calc(50% - 20px); /* Deux cartes par ligne */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-card i {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .link-card:hover {
+            background-color: #2980b9;
+        }
+
+        @media (max-width: 768px) {
+            .link-card {
+                width: calc(100% - 20px); /* Une carte par ligne */
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="link-table-wrapper">
+        <h1>INTERFACE Secretaire</h1>
+        <div class="link-cards">
+            <a href="{{ path('patient.add') }}" class="link-card">
+                <i class="fas fa-user-plus"></i> Ajouter un patient
+            </a>
+            <a href="{{ path('patient.search') }}" class="link-card">
+                <i class="fas fa-search"></i> Chercher un patient
+            </a>
+            <a href="{{ path('disponibilite.add') }}" class="link-card">
+                <i class="fas fa-calendar-plus"></i> Saisir disponibilité du médecin
+            </a>
+            <a href="{{ path('rendezvous.read') }}" class="link-card">
+                <i class="fas fa-calendar-alt"></i> Consulter les rendez-vous
+            </a>
+        </div>
+    </div>
+{% endblock %}

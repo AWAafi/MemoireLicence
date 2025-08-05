@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des rendevous{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4>Liste des rendevouss</h4>
+                    <a href="{{ path('rendezvous.add') }}" class="btn btn-success">Nouveau rendezvous</a>
+                </div>
+                <div class="card-body">
+                    <!-- Formulaire de recherche -->
+                    <form action="{{ path('rendezvous.search') }}" method="get" class="mb-3">
+                        <input type="text" name="q" placeholder="Rechercher un rendezvous" class="form-control" required>
+                        <button type="submit" class="btn btn-primary mt-2">Rechercher</button>
+                    </form>
+                    
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>dateRendezvous</th>
+                                <th>motif</th>
+                                <th>statut</th>
+                                <th>NomMedecin</th>
+                                <th>NumeroPatient</th>
+                                
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rendezvous in rendezvouss %}
+                                <tr>
+                                    <td>{{ rendezvous.id }}</td>
+                                    <td>{{ rendezvous.dateRendezvous? rendezvous.dateRendezvous |date('Y-m-d H:i:s') : 'N/A' }}</td>
+                                    <td>{{ rendezvous.motif }}</td>
+                                    <td>{{ rendezvous.statut}}</td>
+                                    <td>{{rendezvous .medecin}}</td>
+                                    <td>{{ rendezvous.patient }}</td>
+                                   
+                                    <td>
+                                        <a href="{{ path('rendezvous.edit', {'id': rendezvous.id}) }}" class="btn btn-primary">Modifier</a>
+                                        <a href="{{ path('rendezvous.delete', {'id': rendezvous.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce rendez-vous?')">Supprimer</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

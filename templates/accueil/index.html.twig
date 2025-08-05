@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body {
+            background-image: url('{{ asset('image/cliinique.jpeg') }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh; /* Permet à l'image de remplir la hauteur de la fenêtre */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            color: #fff; /* Couleur du texte pour le contraste */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .header a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 10px 20px;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .jumbotron {
+            background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent pour améliorer la lisibilité du texte */
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .jumbotron h1 {
+            font-size: 3rem; /* Taille de police pour le titre principal */
+        }
+
+        .jumbotron p {
+            font-size: 1.5rem; /* Taille de police pour le texte */
+        }
+
+        .btn-success {
+            margin-right: 10px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="header">
+         <a href="{{ path('app_admin') }}">INTERFACE Admin</a>
+        <a href="{{ path('app_medecin') }}">INTERFACE Medecin</a>
+        <a href="{{ path('app_secretaire') }}">INTERFACE Secretaire</a>
+        <a href="{{ path('app_patient') }}">INTERFACE Patient</a>
+     
+        {% if app.user %}
+            <a class="btn btn-danger" href="{{ path('app_logout') }}" role="button">Déconnexion</a>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <div class="jumbotron">
+            <h1>Bienvenue sur notre application</h1>
+            <p>Explorez nos différentes interfaces pour une gestion efficace.</p>
+        </div>
+    </div>
+{% endblock %}

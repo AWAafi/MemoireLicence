@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Résultats de la recherche{% endblock %}
+
+{% block body %}
+    <h1>Résultats de la recherche</h1>
+
+    <!-- Formulaire de recherche -->
+    <form action="{{ path('disponibilite.search') }}" method="get" class="mb-3">
+        <input type="text" name="q" value="{{ searchTerm }}" placeholder="Rechercher un patient" class="form-control" required>
+        <button type="submit" class="btn btn-primary mt-2">Rechercher</button>
+    </form>
+
+    {% if disponibilites is empty %}
+        <p>Aucun patient trouvé pour la recherche "{{ searchTerm }}".</p>
+    {% else %}
+        <table class="table">
+            <thead>
+            <thead>
+              <tr>
+                               
+                                <th>joursdisponible</th>
+                                <th>heureDebut</th>
+                                <th>heureFin</th>
+                                
+                                <th>NomMedecin</th>
+                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for disponibilite in disponibilites %}
+                                <tr>
+                                    <td>{{ disponibilite.joursdisponible | json_encode }}</td>
+                                    <td>{{ disponibilite.heureDebut ? disponibilite.heureDebut | date('H:i:s') : 'N/A' }}</td>
+                                     <td>{{ disponibilite.heureFin ? disponibilite.heureFin | date('H:i:s') : 'N/A' }}</td>
+                                          <td>{{ disponibilite.medecin ? disponibilite.medecin.nom : 'N/A' }}</td>
+
+                                    
+                                </tr>
+                                 {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

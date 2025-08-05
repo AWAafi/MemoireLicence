@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}show{{ medecin.nom }}{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>show {{ medecin.nom }} {{ medecin.prenom }}</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>ID</th>
+                <td>{{ medecin.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ medecin.nom }}</td>
+            </tr>
+            <tr>
+                <th>Prénom</th>
+                <td>{{ medecin.prenom }}</td>
+            </tr>
+            <tr>
+                <th>Spécialité</th>
+                <td>{{ medecin.specialite }}</td>
+            </tr>
+            <tr>
+                <th>Téléphone</th>
+                <td>{{ medecin.tel }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ medecin.email }}</td>
+            </tr>
+            <tr>
+                <th>Jours disponibles</th>
+                <td>
+                    <ul>
+                        {% for jour in medecin.joursdisponible %}
+                            <li>{{ jour }}</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <th>Heure de début</th>
+                <td>{{ medecin.heureDebut ? medecin.heureDebut|date('H:i') : 'Non définie' }}</td>
+            </tr>
+            <tr>
+                <th>Heure de fin</th>
+                <td>{{ medecin.heureFin ? medecin.heureFin|date('H:i') : 'Non définie' }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

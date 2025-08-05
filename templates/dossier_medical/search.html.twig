@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Résultats de la recherche{% endblock %}
+
+{% block body %}
+    <h1>Résultats de la recherche</h1>
+
+    <!-- Formulaire de recherche -->
+    <form action="{{ path('dossier_medical.search') }}" method="get" class="mb-3">
+        <input type="text" name="q" value="{{ searchTerm }}" placeholder="Rechercher un dossierMedical" class="form-control" required>
+        <button type="submit" class="btn btn-primary mt-2">Rechercher</button>
+    </form>
+
+    {% if dossierMedicals is empty %}
+        <p>Aucun dossierMedical trouvé pour la recherche "{{ searchTerm }}".</p>
+    {% else %}
+        <table class="table">
+            <thead>
+            <thead>
+                             <tr>
+                                <th>numeroDossier</th>
+                                <th>dateCreation</th>
+                                <th>Observation</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             {% for dossierMedical in dossierMedicals %}
+                                <tr>
+                                    
+                                    <td>{{ dossierMedical.numeroDossier }}</td>
+                                    
+                                    <td>{{ dossierMedical.dateCreation  ? dossierMedical.dateCreation |date('Y-m-d') : 'N/A' }}</td>
+                                    
+                                    <td>{{ dossierMedical.Observation }}</td>
+                                    
+                                    
+                                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

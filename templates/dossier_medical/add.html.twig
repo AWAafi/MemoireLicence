@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add DossierMedical{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4>Ajouter un Dossier</h4>
+                    <a href="{{ path('dossier_medical.read') }}" class="btn btn-success">Liste des Dossiers</a>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    <div class="mb-3">
+                        {{ form_row(form.numeroDossier, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                
+                   
+                    <div class="mb-3">
+                        {{ form_row(form.dateCreation, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_row(form.Observation, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    
+                    
+                     <div class="mb-3">
+                        {{ form_row(form.enregistrer, {'attr': {'class': 'btn btn-primary'}}) }}
+                    </div>
+                    
+                   
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

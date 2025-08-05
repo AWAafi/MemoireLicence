@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Résultats de la recherche pour "{{ searchTerm }}"
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Résultats de la recherche pour "{{ searchTerm }}"</h1>
+
+    <!-- Formulaire de recherche -->
+    <form action="{{ path('medecin.search') }}" method="get" class="mb-3">
+        <input type="text" name="q" value="{{ searchTerm }}" placeholder="Rechercher un médecin" class="form-control" required>
+        <button type="submit" class="btn btn-primary mt-2">Rechercher</button>
+    </form>
+
+    {% if medecins is empty %}
+        <p>Aucun médecin trouvé pour la recherche "{{ searchTerm }}".</p>
+    {% else %}
+        <!-- Afficher les informations des médecins -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Spécialité</th>
+                    <th>Téléphone</th>
+                    <th>Email</th>
+                    <th>Jours disponibles</th>
+                    <th>Heure de début</th>
+                    <th>Heure de fin</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set firstMedecinDisplayed = false %}
+                {% for medecin in medecins %}
+                    {% for disponibilite in medecin.disponibilites %}
+                        {% if not firstMedecinDisplayed %}
+                            <tr>
+                                <td>{{ medecin.id }}</td>
+                                <td>{{ medecin.nom }}</td>
+                                <td>{{ medecin.prenom }}</td>
+                                <td>{{ medecin.specialite }}</td>
+                                <td>{{ medecin.tel }}</td>
+                                <td>{{ medecin.email }}</td>
+                                <td>
+                                    <ul>
+                                        {% for jour in disponibilite.joursdisponible %}
+                                            <li>{{ jour }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </td>
+                                <td>{{ disponibilite.heureDebut ? disponibilite.heureDebut|date('H:i') : 'Non définie' }}</td>
+                                <td>{{ disponibilite.heureFin ? disponibilite.heureFin|date('H:i') : 'Non définie' }}</td>
+                            </tr>
+                            {% set firstMedecinDisplayed = true %}
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Calendrier pour afficher les disponibilités -->
+        <div id="calendar"></div>
+    {% endif %}
+</div>
+
+<!-- FullCalendar JS and CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/5.10.1/main.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/5.10.1/main.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        events: {{ events|json_encode|raw }},
+        eventContent: function(arg) {
+            return { html: '<b>' + arg.timeText + '</b><br>' + arg.event.extendedProps.description };
+        }
+    });
+    calendar.render();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Résultats de la recherche{% endblock %}
+
+{% block body %}
+    <h1>Résultats de la recherche</h1>
+
+    <!-- Formulaire de recherche -->
+    <form action="{{ path('patient.search') }}" method="get" class="mb-3">
+        <input type="text" name="q" value="{{ searchTerm }}" placeholder="Rechercher un patient" class="form-control" required>
+        <button type="submit" class="btn btn-primary mt-2">Rechercher</button>
+    </form>
+
+    {% if patients is empty %}
+        <p>Aucun rendezvous trouvé pour la recherche "{{ searchTerm }}".</p>
+    {% else %}
+        <table class="table">
+            <thead>
+            <thead>
+                             <tr>
+                                <th>ID</th>
+                                <th>NumeroPatient</th>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>DateNaissance</th>
+                                <th>Sexe</th>
+                                <th>Profession</th>
+                                <th>Tel</th>
+                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for patient  in patients %}
+                                <tr>
+                                    <td>{{ patient.id }}</td>
+                                    <td>{{ patient.numeroPatient }}</td>
+                                    <td>{{ patient.nom }}</td>
+                                    <td>{{ patient.prenom }}</td>
+                                    <td>{{ patient.dateNaissance  ? patient.dateNaissance |date('Y-m-d') : 'N/A' }}</td>
+                                    <td>{{ patient.sexe }}</td>
+                                    <td>{{ patient.profession }}</td>
+                                    <td>{{ patient.tel }}</td>
+                                    
+                                    
+                                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

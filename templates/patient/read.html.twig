@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Patients{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4>Liste des patients</h4>
+                    <a href="{{ path('patient.add') }}" class="btn btn-success">Nouveau patient</a>
+                </div>
+                <div class="card-body">
+                    <!-- Formulaire de recherche -->
+                    <form action="{{ path('patient.search') }}" method="get" class="mb-3">
+                        <input type="text" name="q" placeholder="Rechercher un patient" class="form-control" required>
+                        <button type="submit" class="btn btn-primary mt-2">Rechercher</button>
+                    </form>
+                    
+                    <table class="table">
+                        <thead>
+                            <th>ID</th>
+                                <th>NumeroPatient</th>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>DateNaissance</th>
+                                <th>Sexe</th>
+                                <th>Profession</th>
+                                <th>Tel</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for patient in patients %}
+                                <tr>
+                                    <td>{{ patient.id }}</td>
+                                    <td>{{ patient.numeroPatient }}</td>
+                                    <td>{{ patient.nom }}</td>
+                                    <td>{{ patient.prenom }}</td>
+                                    <td>{{ patient.dateNaissance  ? patient.dateNaissance |date('Y-m-d') : 'N/A' }}</td>
+                                    <td>{{ patient.sexe }}</td>
+                                    <td>{{ patient.profession }}</td>
+                                    <td>{{ patient.tel }}</td>
+                                    <td>
+                                        <a href="{{ path('patient.edit', {'id': patient.id}) }}" class="btn btn-primary">Modifier</a>
+                                        <a href="{{ path('patient.delete', {'id': patient.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce medecin ?')">Supprimer</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
